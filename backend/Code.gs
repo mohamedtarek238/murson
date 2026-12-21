@@ -1,11 +1,11 @@
 const SHEET_NAME = "Orders";
-const BASE_UNIT_PRICE_EGP = 100;
-const DISCOUNTS_BY_QUANTITY = {
-  1: 0,
-  2: 10,
-  3: 15,
-  4: 20,
-  5: 25,
+const BASE_UNIT_PRICE_EGP = 399;
+const TOTAL_PRICES_BY_QUANTITY = {
+  1: 399,
+  2: 749,
+  3: 1099,
+  4: 1399,
+  5: 1599,
 };
 const ALLOWED_GOVERNORATES = [
   "Cairo", "Giza", "Alexandria", "Dakahlia", "Red Sea", "Beheira",
@@ -121,12 +121,12 @@ function validateOrder_(order) {
   if (order.paymentMethod !== "Cash on Delivery") return "Unsupported payment method.";
 
   const quantity = Number(order.quantity);
-  const discountPercent = DISCOUNTS_BY_QUANTITY[quantity];
-  if (discountPercent === undefined) return "Choose a valid quantity.";
+  const finalPrice = TOTAL_PRICES_BY_QUANTITY[quantity];
+  if (finalPrice === undefined) return "Choose a valid quantity.";
 
   const originalPrice = BASE_UNIT_PRICE_EGP * quantity;
-  const discountAmount = Math.round((originalPrice * discountPercent) / 100);
-  const finalPrice = originalPrice - discountAmount;
+  const discountAmount = originalPrice - finalPrice;
+  const discountPercent = Math.round((discountAmount / originalPrice) * 10000) / 100;
   if (
     Number(order.originalPrice) !== originalPrice ||
     Number(order.discountPercent) !== discountPercent ||

@@ -5,14 +5,13 @@ export const productConfig = {
     "Explore Merson Gel, review the product information, and choose a discreet cash-on-delivery order.",
   currency: "EGP",
   locale: "en-EG",
-  // Demo values only. Replace with confirmed retail prices before launch.
-  unitPrice: 100,
+  unitPrice: 399,
   offers: [
-    { quantity: 1, discountPercent: 0 },
-    { quantity: 2, discountPercent: 10 },
-    { quantity: 3, discountPercent: 15 },
-    { quantity: 4, discountPercent: 20 },
-    { quantity: 5, discountPercent: 25 },
+    { quantity: 1, totalPrice: 399, unitPrice: 399 },
+    { quantity: 2, totalPrice: 749, unitPrice: 374.5 },
+    { quantity: 3, totalPrice: 1099, unitPrice: 366 },
+    { quantity: 4, totalPrice: 1399, unitPrice: 349.75 },
+    { quantity: 5, totalPrice: 1599, unitPrice: 319.8 },
   ],
   popularQuantity: 3,
   // Keep empty until the deployed Apps Script Web App URL is available.

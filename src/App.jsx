@@ -38,6 +38,10 @@ function localizedNumber(value, language) {
   return new Intl.NumberFormat(language === "ar" ? "ar-EG" : "en-EG").format(value);
 }
 
+function formatUnitPrice(amount, language) {
+  return formatPrice(amount, language, Number.isInteger(amount) ? 0 : 2);
+}
+
 function scrollToOrder() {
   document.getElementById("offers")?.scrollIntoView({ behavior: "smooth" });
 }
@@ -201,8 +205,8 @@ function PricingCard({ quantity, selected, onSelect, t, language }) {
         {pricing.discountPercent > 0 && <del>{formatPrice(pricing.originalTotal, language)}</del>}
       </span>
       <span className="offer-metrics">
-        <span><b>{localizedNumber(pricing.discountPercent, language)}٪</b> {t.offers.off}</span>
-        <span>{formatPrice(pricing.unitAfterDiscount, language)} / {t.offers.perUnit}</span>
+        <span><b>{localizedNumber(pricing.discountPercent, language)}{t.offers.percentSign}</b> {t.offers.off}</span>
+        <span>{formatUnitPrice(pricing.unitAfterDiscount, language)} / {t.offers.perUnit}</span>
       </span>
       <span className={`offer-saving${pricing.discountPercent === 0 ? " saving-none" : ""}`}>
         {pricing.discountAmount > 0
@@ -411,13 +415,13 @@ function OrderForm({ quantity, t, language }) {
         </div>
         <div className="summary-lines">
           <div><span>{t.offers.original}</span><span>{formatPrice(pricing.originalTotal, language)}</span></div>
-          <div><span>{t.offers.discount}</span><span className="discount-value">−{localizedNumber(pricing.discountPercent, language)}٪</span></div>
+          <div><span>{t.offers.discount}</span><span className="discount-value">−{localizedNumber(pricing.discountPercent, language)}{t.offers.percentSign}</span></div>
           <div><span>{t.offers.savings}</span><span className="discount-value">−{formatPrice(pricing.discountAmount, language)}</span></div>
         </div>
         <div className="summary-total"><span>{t.offers.total}</span><strong>{formatPrice(pricing.finalTotal, language)}</strong></div>
         <div className="payment-row"><span>{t.offers.payment}</span><span><span className="payment-dot" /> {t.offers.cod}</span></div>
         <div className="summary-disclaimer"><LockKeyhole size={14} /> {t.offers.discreet}</div>
-        <div className="demo-price-note">{t.offers.previewPrice}</div>
+        <div className="demo-price-note">{t.offers.currencyNote}</div>
       </aside>
     </div>
   );
@@ -465,11 +469,12 @@ function Reviews({ t }) {
   );
 }
 
-function Footer({ showTop, t, language }) {
+function Footer({ showTop, t, language, quantity }) {
   const whatsappUrl = productConfig.whatsappNumber
     ? `https://wa.me/${productConfig.whatsappNumber}`
     : null;
   const year = localizedNumber(new Date().getFullYear(), language);
+  const total = getPricing(quantity).finalTotal;
   return (
     <>
       <footer className="site-footer">
@@ -495,7 +500,7 @@ function Footer({ showTop, t, language }) {
       {whatsappUrl && <a className="whatsapp-button" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={t.footer.whatsapp}>WA</a>}
       {showTop && <button className="scroll-top" type="button" aria-label={t.footer.top} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><ArrowUp size={18} /></button>}
       <div className="mobile-order-bar">
-        <div><span>{t.offers.from}</span><strong>{formatPrice(productConfig.unitPrice, language)}</strong></div>
+        <div><span>{t.offers.selectedTotal}</span><strong>{formatPrice(total, language)}</strong></div>
         <button className="button" type="button" onClick={scrollToOrder}>{t.offers.choose} <ArrowRight size={16} /></button>
       </div>
     </>
@@ -541,7 +546,7 @@ export default function App() {
         <Reviews t={t} />
         <FAQ t={t} />
       </main>
-      <Footer showTop={showTop} t={t} language={language} />
+      <Footer showTop={showTop} t={t} language={language} quantity={quantity} />
     </>
   );
 }

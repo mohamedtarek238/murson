@@ -11,25 +11,28 @@ export function getPricing(quantity) {
   }
 
   const originalTotal = productConfig.unitPrice * quantity;
-  const discountAmount = Math.round(
-    (originalTotal * offer.discountPercent) / 100,
-  );
-  const finalTotal = originalTotal - discountAmount;
+  const finalTotal = offer.totalPrice;
+  const discountAmount = originalTotal - finalTotal;
+  const discountPercent = Math.round(
+    (discountAmount / originalTotal) * 10000,
+  ) / 100;
 
   return {
     quantity,
     originalTotal,
-    discountPercent: offer.discountPercent,
+    discountPercent,
     discountAmount,
     finalTotal,
-    unitAfterDiscount: finalTotal / quantity,
+    unitAfterDiscount: offer.unitPrice,
   };
 }
 
-export function formatPrice(amount, language = "en") {
+export function formatPrice(amount, language = "en", minimumFractionDigits = 0) {
   return new Intl.NumberFormat(language === "ar" ? "ar-EG" : productConfig.locale, {
     style: "currency",
     currency: productConfig.currency,
-    maximumFractionDigits: 0,
+    currencyDisplay: "code",
+    minimumFractionDigits,
+    maximumFractionDigits: 2,
   }).format(amount);
 }
