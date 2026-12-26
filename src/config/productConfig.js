@@ -14,8 +14,6 @@ export const productConfig = {
     { quantity: 5, totalPrice: 1599, unitPrice: 319.8 },
   ],
   popularQuantity: 3,
-  // Keep empty until the deployed Apps Script Web App URL is available.
-  googleSheetsEndpoint: "",
   // Use digits only, including the country code, e.g. 201001234567.
   whatsappNumber: "",
   imagePath: "/merson-gel-hero.jpg",

@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { productConfig } from "./config/productConfig.js";
 import { translations, getLanguage } from "./i18n/translations.js";
-import { submitOrder } from "./services/googleSheetsApi.js";
+import { submitOrder } from "./services/ordersApi.js";
 import { formatPrice, getPricing } from "./utils/pricing.js";
 import { normalizePhone, validateOrder } from "./utils/validation.js";
 
